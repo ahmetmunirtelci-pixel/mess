@@ -1,5 +1,5 @@
 import { Chess } from 'chess.js';
-import { OPENINGS } from './lines.js';
+import { OPENINGS, BRANCHES } from './lines.js';
 import { parsePgn, parseMarks } from './parse.js';
 
 // ---------- Daten vorbereiten ----------
@@ -552,12 +552,48 @@ function exploreStep(d) {
   setExplore();
 }
 
+// ---------- Abzweigungen ----------
+function branchAt(l, ply) { // Abzweigung, die mit dem Zug Nummer ply (1-basiert) entschieden wurde
+  if (!l || ply < 1 || ply > l.moves.length) return null;
+  const prefix = l.moves.slice(0, ply - 1).map(m => m.san).join(' ');
+  const B = (BRANCHES[S.op.id] || {})[prefix];
+  return B ? { B, ply, played: l.moves[ply - 1].san } : null;
+}
+function branchHtml(br, clickable) {
+  if (!br) return '';
+  const n = Object.keys(br.B.opts).length;
+  const items = Object.entries(br.B.opts).map(([san, txt]) => {
+    const me = san === br.played;
+    const tag = me ? '<span class="tag">✓ diese Linie</span>' : clickable ? '<span class="tag go">ansehen ›</span>' : '';
+    return `<li class="${me ? 'me' : ''}${!me && clickable ? ' click' : ''}" data-san="${san}"><b>${moveLabel(br.ply - 1, san)}</b> ${tag}<br>${txt}</li>`;
+  }).join('');
+  return `<div class="blbl">🔀 Abzweigung – ${n} Möglichkeiten</div><p>${br.B.text}</p><ul>${items}</ul>`;
+}
+function renderBranch() {
+  const el = $('#branch'); let html = '';
+  if (S.mode === 'explore') html = branchHtml(branchAt(S.op.lines[S.exploreLine], S.explorePly), true);
+  else if (S.phase === 'book' || S.phase === 'done') {
+    // im Training bleibt die zuletzt erreichte Abzweigung stehen, damit man sie in Ruhe lesen kann
+    for (let p = S.ply; p >= 1; p--) { const br = branchAt(line(), p); if (br) { html = branchHtml(br, false); break; } }
+  }
+  el.innerHTML = html; el.hidden = !html;
+}
+$('#branch').addEventListener('click', e => {
+  const li = e.target.closest('li.click'); if (!li || S.mode !== 'explore') return;
+  const cur = S.op.lines[S.exploreLine];
+  const prefix = cur.moves.slice(0, S.explorePly - 1).map(m => m.san);
+  const l = S.op.lines.find(x => x.moves[S.explorePly - 1] && x.moves[S.explorePly - 1].san === li.dataset.san && prefix.every((san, i) => x.moves[i].san === san));
+  if (!l) return;
+  S.exploreLine = l.idx; S.lineChoice = String(l.idx); renderLineSelect(); setExplore();
+});
+
 // ---------- UI ----------
 function setMsg(t, type) { S.msg = t; S.msgType = type; }
 function renderAll() {
   renderBoard();
   const m = $('#msg'); m.textContent = S.msg; m.className = 'msg ' + S.msgType;
   $('#comment').innerHTML = S.comment || '';
+  renderBranch();
   $('#lineName').textContent = (S.mode === 'explore' ? S.op.lines[S.exploreLine] : line()).name;
   // Zugliste
   const h = S.game.history();

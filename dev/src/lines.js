@@ -132,3 +132,202 @@ export const OPENINGS = [
   ]
 }
 ];
+
+// ---------- Abzweigungen ----------
+// Schlüssel: Zugfolge (englische Notation) bis VOR der Abzweigung. text = worum es geht, opts = Erklärung je Fortsetzung.
+const SIC_START = {
+  text: 'Gegen Sizilianisch muss Weiß sich früh entscheiden: offener Sizilianer mit d4 (scharf, viel Theorie) oder ein Anti-Sizilianer, mit dem Weiß deiner Theorie ausweichen will.',
+  opts: {
+    Nf3: 'Der Hauptweg: Weiß bereitet d4 vor und will das Zentrum öffnen – oder nach 2...d6 mit 3.Lb5+ ausweichen.',
+    c3: 'Alapin: Weiß will mit d4 ein Bauernzentrum bauen und auf c3 zurücknehmen. Du antwortest ...Sf6, weil Weiß e4 nicht mehr mit Sc3 decken kann.',
+    d4: 'Smith-Morra-Gambit: Weiß opfert einen Bauern für schnelle Entwicklung. Du lehnst mit ...Sf6 ab und landest in einer Alapin-Stellung – so umgehst du die gefährlichen Gambit-Angriffe.',
+    Nc3: 'Weiß verzichtet erst einmal auf d4: entweder Königsangriff mit f4 (Grand Prix) oder ruhig mit g3 (Geschlossen). ...Sc6 und ...g6 passen gegen beides.'
+  }
+};
+const SIC_D6 = {
+  text: 'Nach 2...d6 entscheidet Weiß, ob er in den offenen Sizilianer geht oder lieber ruhig spielt.',
+  opts: {
+    d4: 'Offener Sizilianer: Weiß tauscht auf d4 und bekommt freie Entwicklung. Du bekommst dafür die halboffene c-Linie und zwei Zentralbauern (d und e) gegen einen.',
+    'Bb5+': 'Moskauer Variante: Weiß weicht der Theorie aus und tauscht Läufer. Nach ...Ld7 wird es ruhiger – du stehst solide und spielst später ...e6 und ...d5.'
+  }
+};
+export const BRANCHES = {
+  drache: {
+    'e4 c5': SIC_START,
+    'e4 c5 Nf3 d6': SIC_D6,
+    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6': {
+      text: 'Der wichtigste Moment im Drachen: Hier entscheidet Weiß, wie aggressiv die Partie wird. Davon hängt ab, welchen Plan du verfolgst.',
+      opts: {
+        Be3: 'Jugoslawischer Angriff – die gefährlichste Antwort. Weiß plant f3, Dd2, 0-0-0 und den Bauernsturm h4–h5. Es wird ein Rennen: Dein Gegenangriff über die c-Linie muss schneller sein.',
+        Be2: 'Klassisch: Weiß rochiert kurz und spielt ruhig. Es gibt keinen direkten Königsangriff, deshalb kämpfst du in Ruhe mit ...Le6, ...Dc8 und ...Td8 um das Zentrum.',
+        f4: 'Levenfish: Weiß droht sofort e5 und will deinen Springer vertreiben. Darum zuerst ...Sbd7 und ...Dc7, die e5 kontrollieren – das normale ...Lg7 wäre hier ein Fehler wegen e5!',
+        g3: 'Fianchetto: Der Läufer auf g2 kontrolliert d5. Ruhiges Spiel – dein Plan ist der Damenflügel mit ...Tb8 und ...b5–b4.'
+      }
+    },
+    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6': {
+      text: 'Weiß muss entscheiden, wie er ...d5 verhindert. Das ist im Drachen der Befreiungszug: Gelingt er dir, öffnet sich das Zentrum, bevor Weiß angreifen kann.',
+      opts: {
+        Bc4: 'Der Läufer kontrolliert d5 und verhindert ...d5. Dafür kostet er Zeit, und du greifst ihn mit ...Ld7, ...Tc8 und ...Se5–c4 an. Der Hauptweg.',
+        'O-O-O': 'Weiß rochiert sofort. Ohne Lc4 ist d5 nicht kontrolliert – deshalb schlägst du sofort mit 9...d5! zu und öffnest das Zentrum gegen den weißen König.'
+      }
+    },
+    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5 h4': {
+      text: 'Nach 12.h4 entscheidest du, wie du auf den h-Bauern reagierst. Beide Züge sind gut, führen aber zu ganz verschiedenen Stellungen.',
+      opts: {
+        Nc4: 'Hauptvariante: Du ignorierst den Angriff und setzt auf Gegenspiel. Nach dem Tausch steht dein Turm stark auf c4, Weiß öffnet dafür mit h5 die h-Linie. Ein scharfes Rennen, in dem du genau rechnen musst.',
+        h5: 'Soltis: Du stoppst den h-Bauern sofort, sodass sich die h-Linie nicht öffnen kann. Weiß muss mühsam mit Lg5 und g4 hebeln. Ruhiger und leichter zu spielen – gut, wenn du den Angriff gar nicht erst zulassen willst.'
+      }
+    },
+    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 O-O-O d5': {
+      text: 'Weiß hat zwei Möglichkeiten gegen 9...d5. Es entsteht fast dieselbe Stellung, nur die Zugreihenfolge ist anders.',
+      opts: {
+        exd5: 'Weiß nimmt zuerst auf d5. Nach ...Sxd5 tauscht er auf c6, und deine b-Linie öffnet sich.',
+        Nxc6: 'Weiß tauscht zuerst auf c6, damit dein Springer nicht auf d4 drückt. Nach ...bxc6 und exd5 Sxd5 hast du dieselbe Struktur.'
+      }
+    },
+    'e4 c5 Nc3 Nc6': {
+      text: 'Nach 2.Sc3 zeigt Weiß jetzt, welcher Aufbau kommt.',
+      opts: {
+        g3: 'Geschlossen: ruhiger Aufbau mit g3, Lg2, d3 und später f4. Du spielst spiegelbildlich und suchst Gegenspiel am Damenflügel mit ...Tb8 und ...b5.',
+        f4: 'Grand Prix: Weiß will schnell f5 und einen Königsangriff. Deshalb ...e6 und ...Sge7 – du kontrollierst f5 und befreist dich dann mit ...d5.'
+      }
+    }
+  },
+  najdorf: {
+    'e4 c5': { text: SIC_START.text, opts: { Nf3: SIC_START.opts.Nf3, c3: SIC_START.opts.c3, d4: SIC_START.opts.d4 } },
+    'e4 c5 Nf3 d6': SIC_D6,
+    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6': {
+      text: 'Gegen den Najdorf gibt es viele Systeme. Faustregel: Gegen ruhige Systeme spielst du meist ...e5, gegen aggressive Läuferzüge (Lg5, Lc4) meist ...e6.',
+      opts: {
+        Be3: 'Englischer Angriff: Weiß plant f3, Dd2, 0-0-0 und g4–g5. Du spielst ...e5, kämpfst um d5 und startest den Gegenangriff mit ...b5–b4.',
+        Bg5: 'Die schärfste Variante: Lg5 fesselt den Sf6, f4 droht e5. Hier ist ...e6 besser als ...e5, weil dein Springer Halt braucht und e5 sonst zur Schwäche würde.',
+        Be2: 'Ruhiges System mit kurzer Rochade. Du antwortest ...e5 – beide kämpfen positionell um das Feld d5.',
+        Bc4: 'Der Läufer zielt auf f7 und e6. Mit ...e6 schließt du die Diagonale, danach kommt ...b5 mit Tempo auf den Läufer.',
+        h3: 'Weiß will g4 spielen und deinen Springer vertreiben. Du antwortest ...e5 und verhinderst g4 dauerhaft mit ...h5.',
+        f4: 'Weiß droht e5. Mit ...e5 stellst du sofort den Springer und den Bauern f4 in Frage.',
+        g3: 'Fianchetto: Der Lg2 kontrolliert d5. Du spielst ...e5, entwickelst dich und gewinnst mit ...b5 Raum am Damenflügel.'
+      }
+    },
+    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5': {
+      text: 'Dein ...e5 vertreibt den Springer. Wohin er geht, bestimmt den Charakter der Partie.',
+      opts: {
+        Nb3: 'Der klassische Rückzug: Weiß bleibt beim Plan f3, Dd2, 0-0-0, g4. Du bringst den Lc8 nach e6, um d5 zu kontrollieren.',
+        Nf3: 'Weiß bleibt flexibel und zielt mit Lc4 und Sg5 auf d5 und f7. Du deckst g5 mit ...Le7 und tauschst den Lc4 mit ...Le6.'
+      }
+    }
+  },
+  italienisch: {
+    'e4 e5 Nf3 Nc6 Bc4': {
+      text: 'Schwarz hat mehrere Antworten auf 3.Lc4. Zwei sind echte Hauptzüge (...Lc5, ...Sf6), die anderen sind passiv oder eine Falle.',
+      opts: {
+        Bc5: 'Giuoco Piano: Schwarz spiegelt deinen Aufbau. Du spielst c3 und d3 und baust langsam auf – das Manöver Sd2–f1–g3 ist der Kern deines Plans.',
+        Nf6: 'Zweispringerspiel: Schwarz greift sofort e4 an. Du kannst ruhig mit d3 decken oder scharf mit Sg5 auf f7 losgehen.',
+        Nd4: 'Eine Falle (Blackburne-Shilling)! Nicht Sxe5?, sondern einfach Sxd4 – danach steht Schwarz schlechter.',
+        Be7: 'Ungarisch: passiv. Du bestrafst das mit d4 und mehr Raum im Zentrum.',
+        d6: 'Passiv: Der Lf8 ist eingesperrt. Du baust mit c3 und d4 das ideale Zentrum.'
+      }
+    },
+    'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3': {
+      text: 'Im Pianissimo hat Schwarz zwei normale Fortsetzungen. Dein Plan bleibt gleich, nur ein Detail ändert sich.',
+      opts: {
+        d6: 'Schwarz deckt e5 und entwickelt normal. Du spielst den Standardplan: 0-0, Lb3, Sbd2–f1–g3.',
+        a6: 'Schwarz macht a7 frei, damit sein Läufer sicher steht, und will ...b5 spielen. Deshalb antwortest du mit a4 – das verhindert ...b5 und gewinnt Raum.'
+      }
+    },
+    'e4 e5 Nf3 Nc6 Bc4 Nf6': {
+      text: 'Hier entscheidest du selbst: ruhig oder scharf.',
+      opts: {
+        d3: 'Ruhig: Du deckst e4 und kommst in Pianissimo-Stellungen mit bekanntem Plan. Die Empfehlung für den Alltag.',
+        Ng5: 'Scharf: Du greifst f7 mit Springer und Läufer an. Schwarz muss genau spielen (5...Sa5!), sonst gewinnst du schnell. Lohnt sich gegen Gegner, die die Theorie nicht kennen.'
+      }
+    },
+    'e4 e5 Nf3 Nc6 Bc4 Nf6 d3': {
+      text: 'Nach deinem ruhigen 4.d3 wählt Schwarz seinen Aufbau.',
+      opts: {
+        Bc5: 'Schwarz geht in die Giuoco-Stellung – mit c3 landest du im Pianissimo.',
+        Be7: 'Solider, aber passiver. Schwarz will mit ...Sa5 deinen Läufer tauschen – deshalb weichst du mit Lb5–a4–c2 aus.'
+      }
+    },
+    'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5': {
+      text: 'Nach 5.exd5 entscheidet sich, ob Schwarz die Theorie kennt.',
+      opts: {
+        Na5: 'Die richtige Antwort: Schwarz greift deinen Läufer an und opfert dafür einen Bauern für schnelle Entwicklung.',
+        Nxd5: 'Ein Fehler: Der Springer auf d5 steht ungedeckt, f7 ist schwach. Mit 6.d4! öffnest du das Zentrum, während der schwarze König noch in der Mitte steht.'
+      }
+    }
+  },
+  skandi: {
+    'e4 d5 exd5': {
+      text: 'Schwarz muss den Bauern zurückholen – mit der Dame oder mit dem Springer.',
+      opts: {
+        Qxd5: 'Klassisch: Die Dame nimmt sofort, steht aber früh im Spiel. Dein Plan: Sc3 mit Tempo und schnelle Entwicklung.',
+        Nf6: 'Modern: Schwarz holt den Bauern mit dem Springer, ohne die Dame zu zeigen. Du spielst d4 und nimmst später mit c4 Raum.'
+      }
+    },
+    'e4 d5 exd5 Qxd5 Nc3': {
+      text: 'Wohin mit der Dame? Jedes Feld hat Vor- und Nachteile, und dein Plan richtet sich danach.',
+      opts: {
+        Qa5: 'Hauptvariante: Die Dame steht aktiv, ist aber auf der Diagonale a5–e1 anfällig für Abzugsangriffe (Ld2 und dann ein Springerzug).',
+        Qd6: 'Die Dame steht zentral, aber Sb5 kann sie angreifen. Nach ...a6 spielst du g3 und Lg2.',
+        Qd8: 'Sehr solide, aber passiv. Du gewinnst Raum und holst dir mit h3 das Läuferpaar.',
+        'Qe5+': 'Schach, aber kein guter Zug: Nach Le2 und Sf3 gewinnst du Tempo auf die Dame.'
+      }
+    },
+    'e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4': {
+      text: 'Wohin kommt der schwarze Läufer? Davon hängt dein nächster Plan ab.',
+      opts: {
+        Bf5: 'Der Läufer zielt auf c2. Du spielst Ld2, De2 und die lange Rochade, danach d4–d5.',
+        Bg4: 'Der Läufer fesselt deinen Sf3. Mit h3 und g4 jagst du ihn und spielst dann Se5 mit Druck auf f7.'
+      }
+    },
+    'e4 d5 exd5 Nf6 d4': {
+      text: 'Holt Schwarz den Bauern sofort zurück oder opfert er ihn?',
+      opts: {
+        Nxd5: 'Normal: Der Springer kommt zurück ins Zentrum. Mit c4 vertreibst du ihn später und gewinnst Raum.',
+        Bg4: 'Portugiesisch: Schwarz opfert den Bauern für Entwicklung. Du hältst ihn mit f3, Lb5+ und c4 fest.'
+      }
+    }
+  },
+  kid: {
+    'd4 Nf6': {
+      text: 'Weiß wählt sein System. Dein Aufbau Sf6–g6–Lg7–0-0–d6 bleibt fast immer gleich – nur der Zentrumsschlag (...e5 oder ...c5) hängt vom System ab.',
+      opts: {
+        c4: 'Der Hauptweg: Weiß will mit c4, Sc3 und e4 ein großes Zentrum. Du greifst es später mit ...e5 an.',
+        Bf4: 'London-System: solider Aufbau mit Lf4, e3, c3. Hier wirkt ...c5 mit ...Db6 besonders gut, weil b2 ungedeckt ist.',
+        Nf3: 'Flexibel: Weiß kann London, Colle oder doch c4 spielen. Du spielst einfach ...g6 weiter.',
+        Bg5: 'Trompowsky: Weiß droht Lxf6 und will deine Bauern verdoppeln. Mit ...e6 kann deine Dame zurücknehmen.'
+      }
+    },
+    'd4 Nf6 c4 g6': {
+      text: 'Wie entwickelt Weiß den Springer?',
+      opts: {
+        Nc3: 'Weiß bereitet e4 vor – das große Zentrum kommt.',
+        Nf3: 'Weiß stellt den Läufer mit g3 nach g2. Ruhigeres Spiel: Du bereitest ...e5 mit ...Sbd7 vor.'
+      }
+    },
+    'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6': {
+      text: 'Wie baut Weiß sein Zentrum aus? Davon hängt ab, ob du mit ...e5 oder ...c5 zuschlägst.',
+      opts: {
+        Nf3: 'Klassisch: natürliche Entwicklung. Du spielst ...0-0 und dann ...e5.',
+        f3: 'Sämisch: Weiß festigt e4 und plant oft die lange Rochade. Du spielst ...e5 und ...c6, um mit ...b5 Gegenspiel zu bekommen.',
+        f4: 'Vierbauernangriff: Weiß hat ein riesiges Zentrum und droht e5. Deshalb sofort ...c5 – ein großes Zentrum musst du angreifen, bevor es dich erdrückt.'
+      }
+    },
+    'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5': {
+      text: 'Nach 6...e5 muss Weiß klären, was mit der Spannung im Zentrum passiert. Jede Antwort führt zu einem anderen Stellungstyp.',
+      opts: {
+        'O-O': 'Weiß hält die Spannung. Du erhöhst mit ...Sc6 den Druck, Weiß schließt mit d5 – dann folgt der klassische Königsangriff mit ...f5.',
+        dxe5: 'Weiß tauscht ins Endspiel. Keine Angst, das ist ausgeglichen. Dein Ziel ist Aktivität, zum Beispiel ...c6 gegen Sd5.',
+        d5: 'Weiß schließt das Zentrum sofort. Du spielst ...a5 und ...Sa6–c5 – der Springer steht dort ideal.',
+        Be3: 'Gligoric: Der Läufer deckt d4. Du greifst ihn mit ...Sg4 an und gewinnst Tempo.'
+      }
+    },
+    'd4 Nf6 Nf3 g6': {
+      text: 'Nach 2.Sf3 zeigt Weiß jetzt, welchen ruhigen Aufbau er wählt.',
+      opts: {
+        Bf4: 'London-Aufbau: Auch hier hilft ...c5 mit ...Db6 gegen b2.',
+        e3: 'Colle: sehr ruhig. Du bereitest mit ...Sbd7 den Hebel ...e5 vor.'
+      }
+    }
+  }
+};
