@@ -315,7 +315,13 @@ function tryMove(from, to) {
 
 // ---------- Training ----------
 const line = () => S.op.lines[S.target];
+function randomLine() { // zufällige Linie, möglichst nicht dieselbe wie eben
+  const n = S.op.lines.length; if (n < 2) return 0;
+  let i; do { i = Math.floor(Math.random() * n); } while (i === S.target);
+  return i;
+}
 function pickLine() {
+  if (S.lineChoice === 'random') return randomLine();
   if (S.lineChoice !== 'auto') return +S.lineChoice;
   const ls = S.op.lines;
   const score = l => { const p = prog(S.op, l.idx); return Math.min(p.streak, 3) * 10 + (p.ok + p.fail === 0 ? -5 : 0) - Math.min(p.fail, 3); };
@@ -363,6 +369,15 @@ function learnerMove(mv) {
   // anderer Repertoire-Zug?
   const ply = S.ply;
   const alt = S.op.lines.find(l => l.moves[ply] && l.moves[ply].san === res.san && prefixMatches(l, ply));
+  if (alt && S.lineChoice !== 'auto') {
+    // Linie ist vorgegeben: anderer Repertoire-Zug zählt nicht als Fehler, aber gefragt ist die gewählte Linie
+    S.game.undo();
+    S.flash = { sq: [res.from, res.to], type: 'other' };
+    setMsg(`↺ ${de(res.san)} ist auch dein Repertoire („${alt.name}“) – hier ist aber „${line().name}“ gefragt.`, 'warn');
+    renderAll();
+    later(() => { S.flash = null; renderBoard(); }, 600);
+    return;
+  }
   if (alt) {
     S.target = alt.idx;
     acceptMove(res, alt.moves[ply], `Auch im Repertoire – weiter mit „${alt.name}“.`);
@@ -518,7 +533,7 @@ function search(game, depth) {
 // ---------- Erkunden ----------
 function startExplore() {
   clearTimers(); S.busy = false; S.mode = 'explore'; S.selected = null; S.arrow = null; S.hintSq = null; S.flash = null;
-  S.exploreLine = S.lineChoice === 'auto' ? 0 : +S.lineChoice; S.explorePly = 0;
+  S.exploreLine = S.lineChoice === 'auto' ? 0 : S.lineChoice === 'random' ? randomLine() : +S.lineChoice; S.explorePly = 0;
   setExplore();
 }
 function setExplore() {
@@ -571,7 +586,7 @@ function renderAll() {
 function stars(n) { n = Math.min(n, 3); return '★'.repeat(n) + '☆'.repeat(3 - n); }
 function renderLineSelect() {
   const sel = $('#lineSel');
-  sel.innerHTML = `<option value="auto">🎲 Automatisch (schwächste Linie zuerst)</option>` +
+  sel.innerHTML = `<option value="auto">🧠 Automatisch</option><option value="random">🔀 Zufall</option>` +
     S.op.lines.map(l => `<option value="${l.idx}">${stars(prog(S.op, l.idx).streak)} ${l.name}</option>`).join('');
   sel.value = S.lineChoice;
 }
@@ -609,6 +624,11 @@ $('#progList').addEventListener('click', e => {
 });
 $('#showMarks').onchange = e => { S.showMarks = e.target.checked; renderBoard(); };
 $('#btnHint').onclick = () => showHint(S.hint + 1);
+$('#dice').onclick = () => {
+  const d = $('#dice'); d.classList.remove('roll'); void d.offsetWidth; d.classList.add('roll');
+  S.lineChoice = String(randomLine()); renderLineSelect();
+  S.mode === 'train' ? startTraining() : startExplore();
+};
 $('#btnNext').onclick = () => { renderLineSelect(); startTraining(); };
 $('#btnRestart').onclick = () => startTraining();
 $('#btnFree').onclick = startFree;

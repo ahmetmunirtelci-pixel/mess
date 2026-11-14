@@ -43,6 +43,10 @@ select{flex:1;min-width:0;font:14px inherit;padding:8px;border-radius:10px;borde
 .sq.sel{box-shadow:inset 0 0 0 100px rgba(20,85,30,.45)}
 .sq.hint{box-shadow:inset 0 0 0 4px #2e8b57,inset 0 0 0 100px rgba(46,139,87,.25)}
 .sq.wrong{box-shadow:inset 0 0 0 100px rgba(192,57,43,.55)}
+.sq.other{box-shadow:inset 0 0 0 100px rgba(217,119,6,.45)}
+#dice{font-size:22px;line-height:1;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+#dice.roll{animation:roll .5s ease}
+@keyframes roll{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.25)}100%{transform:rotate(360deg) scale(1)}}
 .sq.good{box-shadow:inset 0 0 0 100px rgba(46,139,87,.45)}
 .sq.check{background:radial-gradient(circle,#ff3b30 0%,rgba(255,59,48,.6) 35%,transparent 75%) !important}
 .sq.dot::after{content:"";width:30%;height:30%;border-radius:50%;background:rgba(20,85,30,.45);position:absolute}
@@ -97,6 +101,7 @@ select{flex:1;min-width:0;font:14px inherit;padding:8px;border-radius:10px;borde
 <div class="bar">
   <div class="mode"><button data-mode="train">🎯 Trainieren</button><button data-mode="explore">📖 Lernen</button></div>
   <select id="lineSel" aria-label="Linie wählen"></select>
+  <button id="dice" title="Würfeln: zufällige Linie auswählen" aria-label="Zufällige Linie auswählen">🎲</button>
 </div>
 <div class="main">
   <div>
@@ -141,7 +146,7 @@ select{flex:1;min-width:0;font:14px inherit;padding:8px;border-radius:10px;borde
       </div>
     </div>
     <div class="card help">
-      <b>So funktioniert's:</b> Im Modus <b>Trainieren</b> spielt der Bot eine Variante. Ziehe oder tippe deine Figuren. Ein falscher Zug wird zurückgenommen; nach zwei Fehlversuchen zeigt dir der Trainer die Figur, nach drei den Zug. Eine Linie gilt als gemeistert (★★★), wenn du sie dreimal hintereinander fehlerfrei spielst. Schwache Linien kommen automatisch öfter dran. Im Modus <b>Lernen</b> gehst du die Varianten Zug für Zug durch; Pfeile zeigen die Idee jedes Zugs. <b>Sterne</b> zeigen deinen Fortschritt, nicht die Schwierigkeit. <b>Eigene Pfeile:</b> Rechtsklick und ziehen (Shift = rot, Alt = blau, Strg = gelb), Rechtsklick auf ein Feld markiert es, Linksklick löscht.
+      <b>So funktioniert's:</b> Im Modus <b>Trainieren</b> spielt der Bot eine Variante. Ziehe oder tippe deine Figuren. Ein falscher Zug wird zurückgenommen; nach zwei Fehlversuchen zeigt dir der Trainer die Figur, nach drei den Zug. Eine Linie gilt als gemeistert (★★★), wenn du sie dreimal hintereinander fehlerfrei spielst. Schwache Linien kommen im Modus <b>Automatisch</b> öfter dran. Bei <b>Zufall</b> oder einer gewählten Linie (auch per 🎲 Würfel) musst du genau diese Variante spielen; Züge aus anderen Linien deines Repertoires werden dann zurückgenommen, zählen aber nicht als Fehler. Im Modus <b>Lernen</b> gehst du die Varianten Zug für Zug durch; Pfeile zeigen die Idee jedes Zugs. <b>Sterne</b> zeigen deinen Fortschritt, nicht die Schwierigkeit. <b>Eigene Pfeile:</b> Rechtsklick und ziehen (Shift = rot, Alt = blau, Strg = gelb), Rechtsklick auf ein Feld markiert es, Linksklick löscht.
     </div>
   </div>
 </div>
