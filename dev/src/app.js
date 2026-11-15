@@ -614,7 +614,31 @@ $('#branch').addEventListener('click', e => {
 
 // ---------- UI ----------
 function setMsg(t, type) { S.msg = t; S.msgType = type; }
+// ---------- Anzeige der gesuchten Linie ----------
+function keyMoves(l) { // Züge, an denen DU dich für diese Linie entscheidest
+  const out = [];
+  l.moves.forEach((m, i) => {
+    const learnerTurn = (i % 2 === 0) === (S.op.side === 'w');
+    const prefix = l.moves.slice(0, i).map(x => x.san).join(' ');
+    if (learnerTurn && (BRANCHES[S.op.id] || {})[prefix]) out.push(moveLabel(i, m.san));
+  });
+  return out;
+}
+let lastBannerKey = '';
+function renderBanner() {
+  const el = $('#lineBanner');
+  const l = S.mode === 'explore' ? S.op.lines[S.exploreLine] : line();
+  if (!l || (S.mode === 'train' && (S.lineChoice === 'auto' || S.lineChoice === 'random') && !activeLines().length)) { el.hidden = true; return; }
+  el.hidden = false;
+  const modeTxt = S.mode === 'explore' ? '📖 Du lernst' : S.lineChoice === 'random' ? `🔀 Zufall · ${BAG_TOTAL - BAG.length}/${BAG_TOTAL}` : S.lineChoice === 'auto' ? '🧠 Automatisch' : '🎯 Gewählt';
+  const keys = keyMoves(l);
+  el.innerHTML = `<div class="bmode">${modeTxt}${S.mode === 'train' ? ' – spiele diese Linie:' : ''}</div><div class="bname">${l.name}</div>` +
+    (keys.length ? `<div class="bkey">Dein Schlüsselzug: <b>${keys.join(', ')}</b></div>` : '');
+  const k = S.op.id + ':' + l.idx + ':' + S.mode;
+  if (k !== lastBannerKey) { lastBannerKey = k; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+}
 function renderAll() {
+  renderBanner();
   renderBoard();
   const m = $('#msg'); m.textContent = S.msg; m.className = 'msg ' + S.msgType;
   $('#comment').innerHTML = S.comment || '';
