@@ -86,6 +86,13 @@ select{flex:1;min-width:0;font:14px inherit;padding:8px;border-radius:10px;borde
 #strengthWrap{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 #strengthWrap select{flex:0 0 auto}
 .help{font-size:13px;color:var(--muted)}
+.selbox{margin-bottom:12px}
+#selList{display:flex;flex-direction:column;gap:2px;max-height:300px;overflow:auto}
+#selList label{display:flex;gap:8px;align-items:center;padding:6px 4px;border-radius:8px;font-size:14px;cursor:pointer}
+#selList label:hover{background:var(--acc2)}
+#selList input{width:18px;height:18px;accent-color:var(--acc);flex:0 0 auto}
+.selfoot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+.selfoot button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:8px;font:600 13px inherit;cursor:pointer}
 .branch{border-color:var(--acc);font-size:14px}
 .branch .blbl{font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:4px}
 .branch p{margin:0 0 8px}
@@ -110,6 +117,12 @@ select{flex:1;min-width:0;font:14px inherit;padding:8px;border-radius:10px;borde
   <div class="mode"><button data-mode="train">🎯 Trainieren</button><button data-mode="explore">📖 Lernen</button></div>
   <select id="lineSel" aria-label="Linie wählen"></select>
   <button id="dice" title="Würfeln: zufällige Linie auswählen" aria-label="Zufällige Linie auswählen">🎲</button>
+</div>
+<div id="selBox" class="card selbox" hidden>
+  <div class="lbl">Eigene Auswahl</div>
+  <p class="help" style="margin:0 0 8px">Hake die Linien an, die du üben willst. Jede kommt einmal in zufälliger Reihenfolge dran, danach wird neu gemischt. Du musst jeweils genau diese Linie spielen.</p>
+  <div id="selList"></div>
+  <div class="selfoot"><span id="selCount" class="help"></span><span><button id="selAll">Alle</button> <button id="selNone">Keine</button></span></div>
 </div>
 <div class="main">
   <div>

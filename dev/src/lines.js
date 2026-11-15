@@ -20,9 +20,9 @@ export const OPENINGS = [
   { name: 'Jugoslawischer Angriff – Soltis 12...h5',
     pgn: `1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.Bc4 Bd7 10.O-O-O Rc8 11.Bb3 Ne5 12.h4 h5 {Soltis-Variante: Du stoppst den h-Bauern sofort, die h-Linie bleibt zu. [h5h4r]} 13.Bg5 {Greift den Sf6 an – Weiß will ihn tauschen und mit g4 die Linie öffnen. [g5f6r g2g4g]} Rc5 {Der Turm verteidigt entlang der 5. Reihe und greift g5 an.} 14.Kb1 {Bringt den König aus der Diagonale und deckt a2.} b5 {Gegenangriff am Damenflügel: ...b4 vertreibt den Sc3. [b5b4g b4c3r]}` },
   { name: 'Jugoslawischer Angriff 9.0-0-0 – sofort 9...d5!',
-    pgn: `1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.O-O-O {Sofort lang rochiert, ohne Lc4 – damit ist d5 nicht mehr kontrolliert.} d5 {Der Befreiungsschlag im Zentrum öffnet die Linien zum weißen König. [d5e4r]} 10.exd5 {Weiß nimmt.} Nxd5 {Zurückschlagen – jetzt sieht der Lg7 den Sd4 und c3.} 11.Nxc6 {Weiß tauscht, bevor der Sd4 hängt.} bxc6 {Die b-Linie öffnet sich gegen den weißen König. [b8b2g]} 12.Bd4 {Will den Drachenläufer tauschen. [d4g7r]} e5 {Gewinnt ein Tempo am Läufer und besetzt das Zentrum.} 13.Bc5 {Greift den Tf8 an.} Be6 {Entwickelt und deckt d5.} 14.Ne4 {Zielt auf c5 und f6.} Re8 {Der Turm weicht aus – Schwarz hat starkes Spiel für die Bauernschwächen.}` },
-  { name: '9.0-0-0 d5 10.Sxc6 – Zwischenzug',
-    pgn: `1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.O-O-O d5 10.Nxc6 {Weiß tauscht zuerst auf c6.} bxc6 {Zurücknehmen – die b-Linie öffnet sich.} 11.exd5 {Jetzt nimmt Weiß auf d5.} Nxd5 {Der Lg7 dominiert die lange Diagonale.} 12.Bd4 {Will den Drachen tauschen.} e5 {Tempo am Läufer.} 13.Bc5 {Angriff auf den Tf8.} Be6 {Entwickelt, deckt d5.}` },
+    pgn: `1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.O-O-O {Sofort lang rochiert, ohne Lc4 – damit ist d5 nicht mehr kontrolliert.} d5 {Der Befreiungsschlag im Zentrum öffnet die Linien zum weißen König. [d5e4r]} 10.exd5 {Weiß nimmt.} Nxd5 {Zurückschlagen – jetzt sieht der Lg7 den Sd4 und c3.} 11.Nxc6 {Weiß tauscht, bevor der Sd4 hängt.} bxc6 {Die b-Linie öffnet sich gegen den weißen König. [b8b2g]} 12.Bd4 {Will den Drachenläufer tauschen. [d4g7r]} e5 {Gewinnt ein Tempo am Läufer und besetzt das Zentrum.} 13.Bc5 {Greift den Tf8 an. [c5f8r]} Be6 {Bewusstes Qualitätsopfer: Der Tf8 bleibt angegriffen! Schwarz entwickelt lieber und deckt d5. Nimmt Weiß mit Lxf8, hat Schwarz Läuferpaar, offene b-Linie und starken Angriff auf den König auf c1 – Zeit zählt hier mehr als Material. [c5f8r b8b2g]} 14.Ne4 {Weiß lehnt das Opfer ab – die übliche Wahl starker Spieler. Der Springer zielt auf c5 und f6. [e4f6r]} Re8 {Der Turm weicht aus – Schwarz hat starkes Spiel für die Bauernschwächen.}` },
+  { name: 'Jugoslawischer Angriff 9.0-0-0 d5 10.Sxc6 – Zwischenzug',
+    pgn: `1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.O-O-O d5 10.Nxc6 {Weiß tauscht zuerst auf c6.} bxc6 {Zurücknehmen – die b-Linie öffnet sich.} 11.exd5 {Jetzt nimmt Weiß auf d5.} Nxd5 {Der Lg7 dominiert die lange Diagonale.} 12.Bd4 {Will den Drachen tauschen.} e5 {Tempo am Läufer.} 13.Bc5 {Angriff auf den Tf8. [c5f8r]} Be6 {Bewusstes Qualitätsopfer: Der Tf8 bleibt angegriffen! Schwarz entwickelt lieber und deckt d5. Nimmt Weiß mit Lxf8, hat Schwarz Läuferpaar, offene b-Linie und starken Angriff auf den König auf c1 – Zeit zählt hier mehr als Material. [c5f8r b8b2g]}` },
   { name: 'Klassisch 6.Le2',
     pgn: `1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be2 {Ruhiges, klassisches System mit kurzer Rochade.} Bg7 {Der Drachenläufer auf die lange Diagonale.} 7.O-O {Kurze Rochade – weniger Angriffsrennen als im Jugoslawen.} O-O {König in Sicherheit.} 8.Be3 {Deckt d4.} Nc6 {Druck auf d4.} 9.Nb3 {Weicht dem Tausch aus.} Be6 {Kämpft um c4 und d5.} 10.f4 {Weiß droht f5 mit Läuferjagd. [f4f5r]} Qc8 {Die Dame deckt e6 und plant ...Lg4 bzw. ...Td8.}` },
   { name: 'Levenfish 6.f4',
@@ -34,6 +34,8 @@ export const OPENINGS = [
     pgn: `1.e4 c5 2.Nc3 {Geschlossener Sizilianer: Weiß verzichtet auf d4.} Nc6 {Kontrolliert d4.} 3.g3 {Läufer nach g2.} g6 {Spiegelbildlicher Aufbau.} 4.Bg2 {Zielt auf b7.} Bg7 {Zielt auf b2 und c3.} 5.d3 {Stützt e4.} d6 {Kontrolliert e5.} 6.f4 {Weiß plant f5 und Königsangriff. [f4f5g]} e6 {Hält f5 unter Kontrolle.} 7.Nf3 {Entwickelt.} Nge7 {Der Springer auf e7 lässt den Lg7 frei und deckt f5.} 8.O-O {König in Sicherheit.} O-O {Plan: ...Tb8 und ...b5–b4 am Damenflügel.}` },
   { name: 'Grand-Prix-Angriff 3.f4',
     pgn: `1.e4 c5 2.Nc3 Nc6 3.f4 {Grand-Prix-Angriff: Weiß plant Sf3, Lc4 und f5. [f4f5g]} g6 {Fianchetto.} 4.Nf3 {Entwickelt.} Bg7 {Zielt auf b2 und e5.} 5.Bc4 {Der Läufer zielt auf f7. [c4f7r]} e6 {Neutralisiert den Lc4 und bereitet ...d5 vor.} 6.O-O {Kurze Rochade.} Nge7 {Deckt d5 und f5.} 7.d3 {Stützt e4.} d5 {Der Befreiungsschlag mit Tempo auf den Läufer! [d5c4r]} 8.Bb3 {Der Läufer weicht aus.} O-O {Gutes Spiel für Schwarz.}` },
+  { name: 'Jugoslawischer Angriff 9.0-0-0 d5 – Qualitätsopfer 14.Lxf8',
+    pgn: `1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.O-O-O d5 10.exd5 Nxd5 11.Nxc6 bxc6 12.Bd4 e5 13.Bc5 Be6 14.Bxf8 {Weiß nimmt das Opfer an und gewinnt die Qualität (Turm gegen Läufer). [c5f8r]} Qxf8 {Die Dame nimmt zurück und zielt über die Diagonale f8–a3 auf den weißen Damenflügel. Schwarz hat jetzt das Läuferpaar, die offene b-Linie (...Tb8) und den starken Sd5, der nach b4 oder c3 springen kann – Weiß fehlt der schwarzfeldrige Läufer zur Verteidigung. [f8a3r d5b4g a8b8g]}` },
   ]
 },
 {
@@ -183,6 +185,13 @@ export const BRANCHES = {
       opts: {
         exd5: 'Weiß nimmt zuerst auf d5. Nach ...Sxd5 tauscht er auf c6, und deine b-Linie öffnet sich.',
         Nxc6: 'Weiß tauscht zuerst auf c6, damit dein Springer nicht auf d4 drückt. Nach ...bxc6 und exd5 Sxd5 hast du dieselbe Struktur.'
+      }
+    },
+    'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 O-O-O d5 exd5 Nxd5 Nxc6 bxc6 Bd4 e5 Bc5 Be6': {
+      text: 'Schwarz hat den Tf8 stehen lassen – ein bewusstes Qualitätsopfer. Jetzt entscheidet Weiß, ob er es annimmt.',
+      opts: {
+        Ne4: 'Weiß lehnt ab: Das ist die Hauptvariante. Er bringt den Springer ins Spiel, und du ziehst den Turm mit ...Te8 in Sicherheit.',
+        Bxf8: 'Weiß nimmt an und gewinnt Turm gegen Läufer. Dafür bekommst du Läuferpaar, offene b-Linie und Angriff auf den König auf c1 – praktisch sehr gefährlich für Weiß.'
       }
     },
     'e4 c5 Nc3 Nc6': {

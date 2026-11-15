@@ -320,7 +320,24 @@ function randomLine() { // zufällige Linie, möglichst nicht dieselbe wie eben
   let i; do { i = Math.floor(Math.random() * n); } while (i === S.target);
   return i;
 }
+// ---------- Eigene Auswahl ----------
+let BAG = [], BAG_TOTAL = 0;
+function getSel() {
+  try { const a = JSON.parse(localStorage.getItem(KEY + ':sel:' + S.op.id) || '[]'); return a.filter(i => i >= 0 && i < S.op.lines.length); } catch (e) { return []; }
+}
+function setSel(a) { try { localStorage.setItem(KEY + ':sel:' + S.op.id, JSON.stringify(a)); } catch (e) {} BAG = []; }
+function pickCustom() { // jede ausgewählte Linie einmal in zufälliger Reihenfolge, dann neu mischen
+  const sel = getSel(); if (!sel.length) return null;
+  if (!BAG.length) {
+    BAG = sel.slice();
+    for (let i = BAG.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [BAG[i], BAG[j]] = [BAG[j], BAG[i]]; }
+    if (BAG.length > 1 && BAG[BAG.length - 1] === S.target) [BAG[0], BAG[BAG.length - 1]] = [BAG[BAG.length - 1], BAG[0]];
+    BAG_TOTAL = BAG.length;
+  }
+  return BAG.pop();
+}
 function pickLine() {
+  if (S.lineChoice === 'custom') { const i = pickCustom(); return i === null ? 0 : i; }
   if (S.lineChoice === 'random') return randomLine();
   if (S.lineChoice !== 'auto') return +S.lineChoice;
   const ls = S.op.lines;
@@ -335,8 +352,12 @@ function startTraining() {
   S.mistakes = 0; S.wrongHere = 0; S.hint = 0; S.selected = null; S.last = null; S.arrow = null; S.hintSq = null; S.flash = null;
   S.target = pickLine(); S.marks = []; S.user = [];
   S.comment = S.op.intro;
-  setMsg(`Linie: ${line().name}`, 'info');
+  if (S.lineChoice === 'custom') {
+    if (!getSel().length) setMsg('Wähle unten mindestens eine Linie für deine Auswahl aus.', 'warn');
+    else setMsg(`Linie ${BAG_TOTAL - BAG.length} von ${BAG_TOTAL} (zufällige Reihenfolge): ${line().name}`, 'info');
+  } else setMsg(`Linie: ${line().name}`, 'info');
   renderAll();
+  if (S.lineChoice === 'custom' && !getSel().length) return;
   later(stepBot, 500);
 }
 function prefixMatches(l, ply) {
@@ -533,7 +554,7 @@ function search(game, depth) {
 // ---------- Erkunden ----------
 function startExplore() {
   clearTimers(); S.busy = false; S.mode = 'explore'; S.selected = null; S.arrow = null; S.hintSq = null; S.flash = null;
-  S.exploreLine = S.lineChoice === 'auto' ? 0 : S.lineChoice === 'random' ? randomLine() : +S.lineChoice; S.explorePly = 0;
+  S.exploreLine = S.lineChoice === 'auto' ? 0 : S.lineChoice === 'random' ? randomLine() : S.lineChoice === 'custom' ? (getSel()[0] || 0) : +S.lineChoice; S.explorePly = 0;
   setExplore();
 }
 function setExplore() {
@@ -622,9 +643,17 @@ function renderAll() {
 function stars(n) { n = Math.min(n, 3); return '★'.repeat(n) + '☆'.repeat(3 - n); }
 function renderLineSelect() {
   const sel = $('#lineSel');
-  sel.innerHTML = `<option value="auto">🧠 Automatisch</option><option value="random">🔀 Zufall</option>` +
+  sel.innerHTML = `<option value="auto">🧠 Automatisch</option><option value="random">🔀 Zufall</option><option value="custom">☑️ Eigene Auswahl</option>` +
     S.op.lines.map(l => `<option value="${l.idx}">${stars(prog(S.op, l.idx).streak)} ${l.name}</option>`).join('');
   sel.value = S.lineChoice;
+  renderSelBox();
+}
+function renderSelBox() {
+  const box = $('#selBox'); box.hidden = S.lineChoice !== 'custom';
+  if (box.hidden) return;
+  const sel = new Set(getSel());
+  $('#selList').innerHTML = S.op.lines.map(l => `<label><input type="checkbox" data-i="${l.idx}" ${sel.has(l.idx) ? 'checked' : ''}><span class="st">${stars(prog(S.op, l.idx).streak)}</span> ${l.name}</label>`).join('');
+  $('#selCount').textContent = `${sel.size} von ${S.op.lines.length} Linien ausgewählt`;
 }
 function renderProgress() {
   const ls = S.op.lines;
@@ -642,7 +671,7 @@ function renderProgress() {
 $('.ops').innerHTML = OPENINGS.map(o => `<button data-op="${o.id}"><span>${o.icon}</span>${o.name}<small>${o.side === 'w' ? 'mit Weiß' : 'mit Schwarz'}</small></button>`).join('');
 $('.ops').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  S.op = OPENINGS.find(o => o.id === b.dataset.op); S.lineChoice = 'auto';
+  S.op = OPENINGS.find(o => o.id === b.dataset.op); S.lineChoice = 'auto'; BAG = [];
   try { localStorage.setItem(KEY + ':op', S.op.id); } catch (e) {}
   renderLineSelect();
   S.mode === 'train' ? startTraining() : startExplore();
@@ -651,7 +680,7 @@ document.querySelector('.mode').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   b.dataset.mode === 'train' ? startTraining() : startExplore();
 });
-$('#lineSel').addEventListener('change', e => { S.lineChoice = e.target.value; S.mode === 'train' ? startTraining() : startExplore(); });
+$('#lineSel').addEventListener('change', e => { S.lineChoice = e.target.value; BAG = []; renderSelBox(); S.mode === 'train' ? startTraining() : startExplore(); });
 $('#progList').addEventListener('click', e => {
   const li = e.target.closest('li'); if (!li) return;
   S.lineChoice = li.dataset.i; renderLineSelect();
@@ -660,6 +689,13 @@ $('#progList').addEventListener('click', e => {
 });
 $('#showMarks').onchange = e => { S.showMarks = e.target.checked; renderBoard(); };
 $('#btnHint').onclick = () => showHint(S.hint + 1);
+$('#selList').addEventListener('change', () => {
+  const a = [...document.querySelectorAll('#selList input:checked')].map(x => +x.dataset.i);
+  const was = getSel().length; setSel(a); renderSelBox();
+  if (!was && a.length && S.mode === 'train') startTraining();
+});
+$('#selAll').onclick = () => { setSel(S.op.lines.map(l => l.idx)); renderSelBox(); if (S.mode === 'train' && S.phase !== 'book') startTraining(); };
+$('#selNone').onclick = () => { setSel([]); renderSelBox(); };
 $('#dice').onclick = () => {
   const d = $('#dice'); d.classList.remove('roll'); void d.offsetWidth; d.classList.add('roll');
   S.lineChoice = String(randomLine()); renderLineSelect();
