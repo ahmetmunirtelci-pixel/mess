@@ -6,3 +6,4 @@
 - Vor dem Push testen (z. B. mit Playwright: Linie durchspielen, keine Konsolenfehler).
 - Fortschritt liegt beim Nutzer im localStorage und in einem geheimen Gist (`eroeffnungstrainer-progress.json`). Das Datenformat (`prog`-Objekt mit Schlüsseln `<kapitel-id>:<linien-index>`) nicht brechen: Kapitel-IDs und die Reihenfolge bestehender Linien beibehalten, neue Linien hinten anhängen.
 - Die gleiche App läuft auch als claude.ai-Artefakt (Sync dort über den Artefakt-Speicher); `app.js` erkennt das automatisch.
+- Gemeinsame Linien (z. B. ANTI_SIC) in lines.js immer kopiert einfügen (`.map(l => ({ ...l }))`), sonst überschreibt app.js die Linien-Indizes kapitelübergreifend.

@@ -81,18 +81,15 @@ select{flex:1;min-width:0;font:14px inherit;padding:8px;border-radius:10px;borde
 #progList{list-style:none;margin:0;padding:0;font-size:13px}
 #progList li{display:flex;gap:8px;align-items:center;padding:7px 6px;border-radius:8px;cursor:pointer}
 #progList li:hover{background:var(--acc2)}
+#progList li .act{width:18px;height:18px;accent-color:var(--acc);flex:0 0 auto;margin:0}
+#progList li.off .nm,#progList li.off .st{opacity:.4}
+.actbar{margin:0 0 6px;font-size:12px}
+.lnk{border:0;background:none;color:var(--acc);font:600 12px inherit;padding:0;cursor:pointer;text-decoration:underline}
 #progList li.cur{background:var(--acc2);font-weight:600}
 .st{color:#d4a017;letter-spacing:-1px;white-space:nowrap}.nm{flex:1}.ct{color:var(--muted);font-size:11px;white-space:nowrap}
 #strengthWrap{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 #strengthWrap select{flex:0 0 auto}
 .help{font-size:13px;color:var(--muted)}
-.selbox{margin-bottom:12px}
-#selList{display:flex;flex-direction:column;gap:2px;max-height:300px;overflow:auto}
-#selList label{display:flex;gap:8px;align-items:center;padding:6px 4px;border-radius:8px;font-size:14px;cursor:pointer}
-#selList label:hover{background:var(--acc2)}
-#selList input{width:18px;height:18px;accent-color:var(--acc);flex:0 0 auto}
-.selfoot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
-.selfoot button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:8px;font:600 13px inherit;cursor:pointer}
 .branch{border-color:var(--acc);font-size:14px}
 .branch .blbl{font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:4px}
 .branch p{margin:0 0 8px}
@@ -117,12 +114,6 @@ select{flex:1;min-width:0;font:14px inherit;padding:8px;border-radius:10px;borde
   <div class="mode"><button data-mode="train">🎯 Trainieren</button><button data-mode="explore">📖 Lernen</button></div>
   <select id="lineSel" aria-label="Linie wählen"></select>
   <button id="dice" title="Würfeln: zufällige Linie auswählen" aria-label="Zufällige Linie auswählen">🎲</button>
-</div>
-<div id="selBox" class="card selbox" hidden>
-  <div class="lbl">Eigene Auswahl</div>
-  <p class="help" style="margin:0 0 8px">Hake die Linien an, die du üben willst. Jede kommt einmal in zufälliger Reihenfolge dran, danach wird neu gemischt. Du musst jeweils genau diese Linie spielen.</p>
-  <div id="selList"></div>
-  <div class="selfoot"><span id="selCount" class="help"></span><span><button id="selAll">Alle</button> <button id="selNone">Keine</button></span></div>
 </div>
 <div class="main">
   <div>
@@ -152,6 +143,7 @@ select{flex:1;min-width:0;font:14px inherit;padding:8px;border-radius:10px;borde
       <div class="lbl">Fortschritt</div>
       <div id="progSum" class="help"></div><div id="sync" class="sync"></div>
       <div class="pbar"><div id="progBar"></div></div>
+      <div class="actbar help">Haken = Linie wird bei 🧠 Automatisch und 🔀 Zufall geübt · <button id="actAll" class="lnk">alle an</button> · <button id="actNone" class="lnk">alle aus</button></div>
       <ul id="progList"></ul>
       <button id="btnReset" style="margin-top:8px;width:100%">Fortschritt zurücksetzen</button>
       <div id="gistBox" hidden>
@@ -168,7 +160,7 @@ select{flex:1;min-width:0;font:14px inherit;padding:8px;border-radius:10px;borde
       </div>
     </div>
     <div class="card help">
-      <b>So funktioniert's:</b> Im Modus <b>Trainieren</b> spielt der Bot eine Variante. Ziehe oder tippe deine Figuren. Ein falscher Zug wird zurückgenommen; nach zwei Fehlversuchen zeigt dir der Trainer die Figur, nach drei den Zug. Eine Linie gilt als gemeistert (★★★), wenn du sie dreimal hintereinander fehlerfrei spielst. Schwache Linien kommen im Modus <b>Automatisch</b> öfter dran. Bei <b>Zufall</b> oder einer gewählten Linie (auch per 🎲 Würfel) musst du genau diese Variante spielen; Züge aus anderen Linien deines Repertoires werden dann zurückgenommen, zählen aber nicht als Fehler. Im Modus <b>Lernen</b> gehst du die Varianten Zug für Zug durch; Pfeile zeigen die Idee jedes Zugs. <b>Sterne</b> zeigen deinen Fortschritt, nicht die Schwierigkeit. <b>Eigene Pfeile:</b> Rechtsklick und ziehen (Shift = rot, Alt = blau, Strg = gelb), Rechtsklick auf ein Feld markiert es, Linksklick löscht.
+      <b>So funktioniert's:</b> Im Modus <b>Trainieren</b> spielt der Bot eine Variante. Ziehe oder tippe deine Figuren. Ein falscher Zug wird zurückgenommen; nach zwei Fehlversuchen zeigt dir der Trainer die Figur, nach drei den Zug. Eine Linie gilt als gemeistert (★★★), wenn du sie dreimal hintereinander fehlerfrei spielst. Schwache Linien kommen im Modus <b>Automatisch</b> öfter dran. Mit den <b>Haken</b> in der Fortschrittsliste legst du fest, welche Linien bei Automatisch und Zufall drankommen (z. B. nur die Jugoslawischen). <b>Zufall</b> spielt jede aktive Linie einmal in zufälliger Reihenfolge. Bei Zufall oder einer gewählten Linie (auch per 🎲 Würfel) musst du genau diese Variante spielen; Züge aus anderen Linien deines Repertoires werden dann zurückgenommen, zählen aber nicht als Fehler. Im Modus <b>Lernen</b> gehst du die Varianten Zug für Zug durch; Pfeile zeigen die Idee jedes Zugs. <b>Sterne</b> zeigen deinen Fortschritt, nicht die Schwierigkeit. <b>Eigene Pfeile:</b> Rechtsklick und ziehen (Shift = rot, Alt = blau, Strg = gelb), Rechtsklick auf ein Feld markiert es, Linksklick löscht.
     </div>
   </div>
 </div>

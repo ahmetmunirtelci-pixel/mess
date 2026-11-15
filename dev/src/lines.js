@@ -29,7 +29,7 @@ export const OPENINGS = [
     pgn: `1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.f4 {Weiß droht e5 und vertreibt deinen Springer.} Nbd7 {Deckt f6 und e5 – NICHT 6...Lg7? 7.e5! [d7e5b d7f6b]} 7.Nf3 {Unterstützt e5.} Qc7 {Kontrolliert e5 endgültig, danach ...Lg7 und ...0-0.}` },
   { name: 'Fianchetto 6.g3',
     pgn: `1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.g3 {Weiß stellt den Läufer nach g2.} Nc6 {Druck auf d4.} 7.Nde2 {Weicht dem Tausch aus.} Bg7 {Drachenläufer auf die Diagonale.} 8.Bg2 {Kontrolliert d5.} O-O {König in Sicherheit.} 9.O-O {Beide Könige stehen kurz.} Rb8 {Plan: ...b5–b4 am Damenflügel. [b7b5g b5b4g]}` },
-  ...ANTI_SIC,
+  ...ANTI_SIC.map(l => ({ ...l })),
   { name: 'Geschlossen 2.Sc3 + g3',
     pgn: `1.e4 c5 2.Nc3 {Geschlossener Sizilianer: Weiß verzichtet auf d4.} Nc6 {Kontrolliert d4.} 3.g3 {Läufer nach g2.} g6 {Spiegelbildlicher Aufbau.} 4.Bg2 {Zielt auf b7.} Bg7 {Zielt auf b2 und c3.} 5.d3 {Stützt e4.} d6 {Kontrolliert e5.} 6.f4 {Weiß plant f5 und Königsangriff. [f4f5g]} e6 {Hält f5 unter Kontrolle.} 7.Nf3 {Entwickelt.} Nge7 {Der Springer auf e7 lässt den Lg7 frei und deckt f5.} 8.O-O {König in Sicherheit.} O-O {Plan: ...Tb8 und ...b5–b4 am Damenflügel.}` },
   { name: 'Grand-Prix-Angriff 3.f4',
@@ -58,7 +58,7 @@ export const OPENINGS = [
     pgn: `1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.f4 {Weiß droht e5. [e4e5r]} e5 {Greift den Springer an und stellt f4 in Frage. [e5d4r e5f4r]} 7.Nf3 {Der Springer weicht aus.} Nbd7 {Kontrolliert e5.} 8.a4 {Verhindert ...b5. [a4b5r]} Be7 {Entwickelt.} 9.Bd3 {Deckt e4.} O-O {König in Sicherheit.} 10.O-O {Beide Seiten stehen solide.}` },
   { name: 'Fianchetto 6.g3',
     pgn: `1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.g3 {Läufer nach g2.} e5 {Vertreibt den Springer.} 7.Nde2 {Der Springer weicht aus.} Be7 {Entwickelt.} 8.Bg2 {Kontrolliert d5.} O-O {König in Sicherheit.} 9.O-O {Kurze Rochade.} b5 {Raum am Damenflügel, Lb7 folgt.}` },
-  ...ANTI_SIC
+  ...ANTI_SIC.map(l => ({ ...l }))
   ]
 },
 {
