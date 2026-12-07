@@ -36,7 +36,7 @@ const saveProg = () => { try { localStorage.setItem(KEY, JSON.stringify(PROG)); 
 // ---------- Cloud-Sync (privat, nur für dich) ----------
 // Zwei Wege: auf claude.ai über den Artefakt-Speicher, als eigene App über ein geheimes GitHub-Gist.
 let backend = null, syncTimer = null, writing = false, pendingWrite = false, lastRemoteJson = '';
-function setSync(state, text) { const el = document.getElementById('sync'); if (el) { el.textContent = text; el.className = 'sync ' + state; } }
+function setSync(state, text) { const el = document.getElementById('sync'); if (el) { el.textContent = text.split(' ')[0]; el.title = text; el.className = 'sync ' + state; } const f = document.getElementById('syncFull'); if (f) f.textContent = text; }
 function mergeProg(a, b) { // pro Linie: neuester Eintrag gewinnt
   const out = { ...a };
   for (const k in b) { const x = out[k], y = b[k]; if (!x || (y.t || 0) > (x.t || 0) || ((y.t || 0) === (x.t || 0) && (y.ok + y.fail) > (x.ok + x.fail))) out[k] = { ...y }; }
@@ -356,11 +356,10 @@ function startTraining() {
   S.marks = []; S.user = [];
   S.comment = S.op.intro;
   if ((S.lineChoice === 'auto' || S.lineChoice === 'random') && !activeLines().length) {
-    S.target = 0; setMsg('Alle Linien sind deaktiviert – setze unten in der Liste mindestens einen Haken.', 'warn'); renderAll(); return;
+    S.target = 0; setMsg('Keine Linie aktiv – unter „Linien“ Haken setzen.', 'warn'); renderAll(); return;
   }
   S.target = pickLine();
-  if (S.lineChoice === 'random') setMsg(`Linie ${BAG_TOTAL - BAG.length} von ${BAG_TOTAL} (zufällige Reihenfolge): ${line().name}`, 'info');
-  else setMsg(`Linie: ${line().name}`, 'info');
+  setMsg(S.game.turn() === S.op.side ? 'Du beginnst.' : 'Der Bot beginnt…', 'info');
   renderAll();
   later(stepBot, 500);
 }
@@ -381,7 +380,7 @@ function stepBot() {
     S.comment = m.comment ? `<b>${moveLabel(S.ply - 1, m.san)}</b> – ${m.comment}` : `Bot spielt <b>${moveLabel(S.ply - 1, m.san)}</b>.`;
     S.marks = m.marks; S.user = [];
     if (S.ply >= line().moves.length) return finishLine();
-    setMsg('Du bist am Zug – welcher Zug ist dein Repertoire?', 'info');
+    setMsg('Du bist dran.', 'info');
     renderAll();
   }, 450);
 }
@@ -398,21 +397,21 @@ function learnerMove(mv) {
     // Linie ist vorgegeben: anderer Repertoire-Zug zählt nicht als Fehler, aber gefragt ist die gewählte Linie
     S.game.undo();
     S.flash = { sq: [res.from, res.to], type: 'other' };
-    setMsg(`↺ ${de(res.san)} ist auch dein Repertoire („${alt.name}“) – hier ist aber „${line().name}“ gefragt.`, 'warn');
+    setMsg(`↺ ${de(res.san)} gehört zu einer anderen Linie – hier ist die oben gezeigte gefragt.`, 'warn');
     renderAll();
     later(() => { S.flash = null; renderBoard(); }, 600);
     return;
   }
   if (alt) {
     S.target = alt.idx;
-    acceptMove(res, alt.moves[ply], `Auch im Repertoire – weiter mit „${alt.name}“.`);
+    acceptMove(res, alt.moves[ply], `Auch Repertoire – Linie gewechselt.`);
     return;
   }
   // falsch
   S.game.undo();
   S.mistakes++; S.wrongHere++;
   S.flash = { sq: [res.from, res.to], type: 'wrong' }; S.last = S.last;
-  setMsg(`✗ ${de(res.san)} ist nicht dein Repertoire. Versuch es nochmal!`, 'bad');
+  setMsg(`✗ ${de(res.san)} – nochmal.`, 'bad');
   if (S.wrongHere >= 3) showHint(2);
   else if (S.wrongHere === 2) showHint(1);
   renderAll();
@@ -421,7 +420,7 @@ function learnerMove(mv) {
 function acceptMove(res, m, extra) {
   S.last = res; S.ply++; S.wrongHere = 0; S.hint = 0; S.arrow = null; S.hintSq = null;
   S.flash = { sq: [res.to], type: 'good' };
-  setMsg((extra ? extra + ' ' : '✓ Richtig! ') + '', 'good');
+  setMsg(extra ? '✓ ' + extra : '✓ Richtig', 'good');
   S.comment = m.comment ? `<b>${moveLabel(S.ply - 1, m.san)}</b> – ${m.comment}` : `<b>${moveLabel(S.ply - 1, m.san)}</b> ✓`;
   S.marks = m.marks; S.user = [];
   renderAll();
@@ -445,14 +444,14 @@ function finishLine() {
   if (S.mistakes === 0) { p.ok++; p.streak++; } else { p.fail++; p.streak = 0; }
   p.t = Date.now();
   saveProg();
-  setMsg(S.mistakes === 0 ? `🎉 Linie fehlerfrei gemeistert! (${Math.min(p.streak, 3)}/3 ★)` : `Linie beendet – ${S.mistakes} Fehler. Diese Linie kommt bald wieder.`, S.mistakes ? 'warn' : 'good');
+  setMsg(S.mistakes === 0 ? `🎉 Fehlerfrei! ${'★'.repeat(Math.min(p.streak, 3))}` : `Geschafft – ${S.mistakes} Fehler.`, S.mistakes ? 'warn' : 'good');
   renderAll();
 }
 
 // ---------- Freies Spiel gegen den Bot ----------
 function startFree() {
   clearTimers(); S.phase = 'free'; S.arrow = null; S.hintSq = null; S.marks = [];
-  setMsg('Freies Spiel: Jetzt spielst du die Stellung gegen den Bot aus.', 'info');
+  setMsg('Freies Spiel gegen den Bot.', 'info');
   renderAll();
   if (S.game.turn() !== S.op.side) later(engineReply, 300);
 }
@@ -467,7 +466,7 @@ function engineReply() {
     const mv = search(S.game, +($('#strength').value));
     if (mv) { S.last = S.game.move(mv); }
     S.busy = false;
-    if (!checkEnd()) setMsg('Du bist am Zug.', 'info');
+    if (!checkEnd()) setMsg('Du bist dran.', 'info');
     renderAll();
   }, 60);
 }
@@ -568,7 +567,7 @@ function setExplore() {
   S.user = [];
   if (S.explorePly === 0) { S.comment = S.op.intro; S.marks = []; }
   else { const m = l.moves[S.explorePly - 1]; S.marks = m.marks; S.comment = `<b>${moveLabel(S.explorePly - 1, m.san)}</b>${m.comment ? ' – ' + m.comment : ''}`; }
-  setMsg(`${l.name} · Halbzug ${S.explorePly}/${l.moves.length}`, 'info');
+  setMsg(`Zug ${S.explorePly}/${l.moves.length}`, 'info');
   renderAll();
 }
 function exploreStep(d) {
@@ -602,7 +601,17 @@ function renderBranch() {
     for (let p = S.ply; p >= 1; p--) { const br = branchAt(line(), p); if (br) { html = branchHtml(br, false); break; } }
   }
   el.innerHTML = html; el.hidden = !html;
+  $('#branchBadge').hidden = !html;
 }
+// Erklärung: beim Lernen offen, beim Trainieren zu – dein Auf/Zu wird pro Modus gemerkt
+let explMode = null;
+function syncExplFold() {
+  if (explMode === S.mode) return; explMode = S.mode;
+  let open = S.mode === 'explore';
+  try { const v = localStorage.getItem(KEY + ':expl:' + S.mode); if (v !== null) open = v === '1'; } catch (e) {}
+  $('#detExpl').open = open;
+}
+$('#detExpl').addEventListener('toggle', () => { if (explMode === S.mode) try { localStorage.setItem(KEY + ':expl:' + S.mode, $('#detExpl').open ? '1' : '0'); } catch (e) {} });
 $('#branch').addEventListener('click', e => {
   const li = e.target.closest('li.click'); if (!li || S.mode !== 'explore') return;
   const cur = S.op.lines[S.exploreLine];
@@ -630,15 +639,16 @@ function renderBanner() {
   const l = S.mode === 'explore' ? S.op.lines[S.exploreLine] : line();
   if (!l || (S.mode === 'train' && (S.lineChoice === 'auto' || S.lineChoice === 'random') && !activeLines().length)) { el.hidden = true; return; }
   el.hidden = false;
-  const modeTxt = S.mode === 'explore' ? '📖 Du lernst' : S.lineChoice === 'random' ? `🔀 Zufall · ${BAG_TOTAL - BAG.length}/${BAG_TOTAL}` : S.lineChoice === 'auto' ? '🧠 Automatisch' : '🎯 Gewählt';
+  const modeTxt = S.mode === 'explore' ? 'Lernen' : S.lineChoice === 'random' ? `Zufall · ${BAG_TOTAL - BAG.length}/${BAG_TOTAL}` : S.lineChoice === 'auto' ? 'Automatisch' : 'Gewählte Linie';
   const keys = keyMoves(l);
-  el.innerHTML = `<div class="bmode">${modeTxt}${S.mode === 'train' ? ' – spiele diese Linie:' : ''}</div><div class="bname">${l.name}</div>` +
-    (keys.length ? `<div class="bkey">Dein Schlüsselzug: <b>${keys.join(', ')}</b></div>` : '');
+  el.innerHTML = `<div class="bmode">${modeTxt}</div><div class="bname">${l.name}</div>` +
+    (keys.length ? `<div class="bkey">Schlüsselzug: <b>${keys.join(', ')}</b></div>` : '');
   const k = S.op.id + ':' + l.idx + ':' + S.mode;
   if (k !== lastBannerKey) { lastBannerKey = k; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
 }
 function renderAll() {
   renderBanner();
+  syncExplFold();
   renderBoard();
   const m = $('#msg'); m.textContent = S.msg; m.className = 'msg ' + S.msgType;
   $('#comment').innerHTML = S.comment || '';
@@ -679,7 +689,7 @@ function renderProgress() {
   const ls = S.op.lines;
   const mastered = ls.filter(l => prog(S.op, l.idx).streak >= 3).length;
   const off = getOff();
-  $('#progSum').textContent = `${mastered}/${ls.length} Linien gemeistert · ${ls.length - off.size} aktiv`;
+  $('#progSum').textContent = `★ ${mastered}/${ls.length} · ${ls.length - off.size} aktiv`;
   $('#progBar').style.width = (100 * ls.reduce((a, l) => a + Math.min(prog(S.op, l.idx).streak, 3), 0) / (ls.length * 3)) + '%';
   $('#progList').innerHTML = ls.map(l => {
     const p = prog(S.op, l.idx);
@@ -689,7 +699,7 @@ function renderProgress() {
 }
 
 // Öffnungs-Auswahl
-$('.ops').innerHTML = OPENINGS.map(o => `<button data-op="${o.id}"><span>${o.icon}</span>${o.name}<small>${o.side === 'w' ? 'mit Weiß' : 'mit Schwarz'}</small></button>`).join('');
+$('.ops').innerHTML = OPENINGS.map(o => `<button data-op="${o.id}" title="${o.name} (${o.side === 'w' ? 'Weiß' : 'Schwarz'})"><span>${o.icon}</span>${o.short || o.name}</button>`).join('');
 $('.ops').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   S.op = OPENINGS.find(o => o.id === b.dataset.op); S.lineChoice = 'auto'; BAG = [];

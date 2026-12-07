@@ -12,7 +12,7 @@ const ANTI_SIC = [
 
 export const OPENINGS = [
 {
-  id: 'drache', name: 'Sizilianisch: Drache', side: 'b', icon: '🐉',
+  id: 'drache', short: 'Drache', name: 'Sizilianisch: Drache', side: 'b', icon: '🐉',
   intro: 'Dein Hauptrepertoire mit Schwarz. Der Lg7 ist der „Drache“ – er zielt über die lange Diagonale auf d4, c3 und b2.',
   lines: [
   { name: 'Jugoslawischer Angriff – Hauptvariante 12.h4 Sc4',
@@ -39,7 +39,7 @@ export const OPENINGS = [
   ]
 },
 {
-  id: 'najdorf', name: 'Sizilianisch: Najdorf', side: 'b', icon: '⚔️',
+  id: 'najdorf', short: 'Najdorf', name: 'Sizilianisch: Najdorf', side: 'b', icon: '⚔️',
   intro: 'Die beliebteste Sizilianisch-Variante. Mit 5...a6 kontrollierst du b5 und hältst dir ...e5 und ...e6 offen.',
   lines: [
   { name: 'Englischer Angriff 6.Le3 e5',
@@ -62,7 +62,7 @@ export const OPENINGS = [
   ]
 },
 {
-  id: 'italienisch', name: 'Italienisch', side: 'w', icon: '🇮🇹',
+  id: 'italienisch', short: 'Italienisch', name: 'Italienisch', side: 'w', icon: '🇮🇹',
   intro: 'Dein Repertoire mit Weiß: 1.e4 e5 2.Sf3 Sc6 3.Lc4 – der Läufer zielt auf f7.',
   lines: [
   { name: 'Giuoco Pianissimo – Hauptplan',
@@ -86,7 +86,7 @@ export const OPENINGS = [
   ]
 },
 {
-  id: 'skandi', name: 'Gegen Skandinavisch', side: 'w', icon: '❄️',
+  id: 'skandi', short: 'vs. Skandinavisch', name: 'Gegen Skandinavisch', side: 'w', icon: '❄️',
   intro: '1.e4 d5 – die schwarze Dame kommt früh ins Spiel. Entwickle mit Tempo auf sie!',
   lines: [
   { name: '3...Da5 – Hauptvariante',
@@ -106,7 +106,7 @@ export const OPENINGS = [
   ]
 },
 {
-  id: 'kid', name: 'Königsindisch gegen 1.d4', side: 'b', icon: '👑',
+  id: 'kid', short: 'Königsindisch', name: 'Königsindisch gegen 1.d4', side: 'b', icon: '👑',
   intro: 'Ein System: Sf6, g6, Lg7, 0-0, d6 – dann ...e5 oder ...c5. Funktioniert gegen fast alles nach 1.d4.',
   lines: [
   { name: 'Klassisch 9.Se1 – Königsangriff',
